@@ -65,18 +65,24 @@ export default function BurgerShopChat() {
 
       const data = await res.json()
 
-      if (data.success && data.response) {
+      if (data.success) {
         let responseText = ''
         let actions: Array<{ label: string; action: string }> = []
         let items: Array<{ name: string; description?: string; price?: string }> = []
 
-        if (Array.isArray(data.response)) {
+        if (data.raw_response && typeof data.raw_response === 'string') {
+          responseText = data.raw_response
+        } else if (Array.isArray(data.response)) {
           items = data.response
           responseText = 'Here are the items:'
-        } else if (typeof data.response === 'object') {
-          responseText = data.response.response ?? 'No response available'
-          actions = data.response.suggested_actions ?? []
-          items = data.response.data_items ?? []
+        } else if (data.response && typeof data.response === 'object') {
+          if (data.response.success === false && data.raw_response) {
+            responseText = data.raw_response
+          } else {
+            responseText = data.response.response ?? data.raw_response ?? 'No response available'
+            actions = data.response.suggested_actions ?? []
+            items = data.response.data_items ?? []
+          }
         } else if (typeof data.response === 'string') {
           responseText = data.response
         }
@@ -131,18 +137,24 @@ export default function BurgerShopChat() {
 
       const data = await res.json()
 
-      if (data.success && data.response) {
+      if (data.success) {
         let responseText = ''
         let actions: Array<{ label: string; action: string }> = []
         let items: Array<{ name: string; description?: string; price?: string }> = []
 
-        if (Array.isArray(data.response)) {
+        if (data.raw_response && typeof data.raw_response === 'string') {
+          responseText = data.raw_response
+        } else if (Array.isArray(data.response)) {
           items = data.response
           responseText = 'Here are the items:'
-        } else if (typeof data.response === 'object') {
-          responseText = data.response.response ?? 'No response available'
-          actions = data.response.suggested_actions ?? []
-          items = data.response.data_items ?? []
+        } else if (data.response && typeof data.response === 'object') {
+          if (data.response.success === false && data.raw_response) {
+            responseText = data.raw_response
+          } else {
+            responseText = data.response.response ?? data.raw_response ?? 'No response available'
+            actions = data.response.suggested_actions ?? []
+            items = data.response.data_items ?? []
+          }
         } else if (typeof data.response === 'string') {
           responseText = data.response
         }
