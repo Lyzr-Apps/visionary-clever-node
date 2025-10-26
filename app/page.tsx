@@ -66,12 +66,27 @@ export default function BurgerShopChat() {
       const data = await res.json()
 
       if (data.success && data.response) {
+        let responseText = ''
+        let actions: Array<{ label: string; action: string }> = []
+        let items: Array<{ name: string; description?: string; price?: string }> = []
+
+        if (Array.isArray(data.response)) {
+          items = data.response
+          responseText = 'Here are the items:'
+        } else if (typeof data.response === 'object') {
+          responseText = data.response.response ?? 'No response available'
+          actions = data.response.suggested_actions ?? []
+          items = data.response.data_items ?? []
+        } else if (typeof data.response === 'string') {
+          responseText = data.response
+        }
+
         const agentMessage: Message = {
           id: (Date.now() + 1).toString(),
           type: 'agent',
-          text: data.response?.response ?? 'No response available',
-          suggested_actions: data.response?.suggested_actions ?? [],
-          data_items: data.response?.data_items ?? []
+          text: responseText,
+          suggested_actions: actions,
+          data_items: items
         }
         setMessages(prev => [...prev, agentMessage])
       } else {
@@ -117,12 +132,27 @@ export default function BurgerShopChat() {
       const data = await res.json()
 
       if (data.success && data.response) {
+        let responseText = ''
+        let actions: Array<{ label: string; action: string }> = []
+        let items: Array<{ name: string; description?: string; price?: string }> = []
+
+        if (Array.isArray(data.response)) {
+          items = data.response
+          responseText = 'Here are the items:'
+        } else if (typeof data.response === 'object') {
+          responseText = data.response.response ?? 'No response available'
+          actions = data.response.suggested_actions ?? []
+          items = data.response.data_items ?? []
+        } else if (typeof data.response === 'string') {
+          responseText = data.response
+        }
+
         const agentMessage: Message = {
           id: (Date.now() + 1).toString(),
           type: 'agent',
-          text: data.response?.response ?? 'No response available',
-          suggested_actions: data.response?.suggested_actions ?? [],
-          data_items: data.response?.data_items ?? []
+          text: responseText,
+          suggested_actions: actions,
+          data_items: items
         }
         setMessages(prev => [...prev, agentMessage])
       } else {
